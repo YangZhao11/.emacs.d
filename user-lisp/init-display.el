@@ -17,7 +17,7 @@ of it."
                          (concat (symbol-name face) "-separator")))
         (face-dark-separator (intern
                               (concat (symbol-name face) "-dark-separator")))
-        (dark-col (doom-blend col "#353535" .5)))
+        (dark-col (doom-blend col "#505050" .4)))
     (setq inherit (or inherit 'god-lighter))
     `(progn
        (defface ,face
