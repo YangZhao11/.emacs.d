@@ -802,6 +802,12 @@ in `ctl-j-map' first."
 (use-package corfu
   :bind (:map corfu-map
               ([remap set-mark-command] . corfu-insert-separator))
+  :custom
+  (corfu-auto t)
+  (corfu-auto-delay 1)                  ; 1 second before pop-up
+  (corfu-auto-prefix 1)
+  (corfu-cycle t)
+  (corfu-quit-no-match t)
   :init
   (global-corfu-mode))
 

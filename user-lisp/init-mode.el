@@ -93,6 +93,7 @@ useful when followed by an immediate kill."
              ("M->"   . isearch-end-of-buffer)
              ("C-j"   . avy-isearch))
 
+  (put 'isearch-occur 'isearch-exit t)
   (setq isearch-allow-motion 't))
 
 (use-package format-expand
@@ -416,22 +417,29 @@ _q_uit │         _s_wap │          │ _r_esolve/_A_ll     _>_: base-low
              ("SPC" . Custom-no-edit)))
 
 ;; --------------------------------------------------
-(use-package yasnippet
-  :defer 5
-  :diminish yas-global-mode yas-minor-mode
-  :config
-  (setq yas-snippet-dirs '("~/.emacs.d/snippets"))
-  (setq yas-prompt-functions
-        '(yas-completing-prompt yas-no-prompt)
-        yas-wrap-around-region t)
 
-  (defun z-snippet-mode-hook ()
-    ;; turn off minor modes derived from text-mode
-    (auto-fill-mode -1)
-    (abbrev-mode -1)
-    (flyspell-mode -1))
-  (add-hook 'snippet-mode-hook #'z-snippet-mode-hook)
-  (yas-global-mode))
+
+(use-package cape
+  :ensure t)
+
+(use-package tempel
+  :ensure t
+  :init
+  (defun z-tempel-setup-at ()
+    "Add Tempel completion triggered strictly by the '@' character."
+    ;; `cape-capf-trigger' ensures tempel-complete is ONLY called when
+    ;; preceded by '@'. It also cleanly eats/replaces the '@' symbol
+    ;; when expanding.
+    (setq-local completion-at-point-functions
+                (cons (cape-capf-trigger #'tempel-complete ?@)
+                      completion-at-point-functions)))
+
+  ;; TODO: move these to individual modes
+  :hook ((text-mode . z-tempel-setup-at)
+         (prog-mode . z-tempel-setup-at)
+         (conf-mode . z-tempel-setup-at))
+)
+
 
 (defun z-re-backward (re count)
   "Search RE backward, return COUNT submatch.  Used in snippets.
@@ -442,8 +450,26 @@ Limit search to a few pages before."
       (when (re-search-backward
              re
              (max (point-min)
-                  (- (window-start) 5000)) t)
+                  (- (window-start) 5000))
+             t)
         (match-string count)))))
+
+;; (use-package yasnippet
+;;   :defer 5
+;;   :diminish yas-global-mode yas-minor-mode
+;;   :config
+;;   (setq yas-snippet-dirs '("~/.emacs.d/snippets"))
+;;   (setq yas-prompt-functions
+;;         '(yas-completing-prompt yas-no-prompt)
+;;         yas-wrap-around-region t)
+
+;;   (defun z-snippet-mode-hook ()
+;;     ;; turn off minor modes derived from text-mode
+;;     (auto-fill-mode -1)
+;;     (abbrev-mode -1)
+;;     (flyspell-mode -1))
+;;   (add-hook 'snippet-mode-hook #'z-snippet-mode-hook)
+;;   (yas-global-mode))
 
 (use-package flymake
   :commands (flymake-mode)
