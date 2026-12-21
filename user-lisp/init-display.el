@@ -231,9 +231,9 @@ mouse-3: Describe current input method"
   '((t :inherit mode-line-active :inverse-video t :weight bold))
   "Face for mode-line buffer tag" :group 'mode-line-faces)
 (let ((inactive-fg (doom-blend
-                    (face-foreground 'mode-line-inactive nil t) "#353535" .7))
+                    (face-foreground 'mode-line-inactive nil t) "#353535" .8))
       (inactive-bg (doom-blend
-                    (face-background 'mode-line-inactive nil t) "#353535" .7)))
+                    (face-background 'mode-line-inactive nil t) "#353535" .8)))
   (defface mode-line-buffer-inactive
     `((t :inherit mode-line :weight bold
          :background ,inactive-fg :foreground ,inactive-bg))
@@ -324,7 +324,7 @@ mode-line-buffer-name ;mode-line-buffer-identification
 (z-defface-with-darken mode-line-project "#0F6DD9")
 (defvar-local mode-line-window-state nil
   "Rightmost window state construct")
-(put 'mode-line-window-state 'risky-local-variable t)
+;(put 'mode-line-window-state 'risky-local-variable nil)
 
 (defun mode-line-window-state ()
   "Mode line string for window state, including dedicated, project."

@@ -33,8 +33,8 @@
 (cd "~")
 (setq shell-file-name "/opt/homebrew/bin/bash")
 
-;; (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
-;; (add-to-list 'default-frame-alist '(ns-appearance . dark))
+(add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
+(add-to-list 'default-frame-alist '(ns-appearance . dark))
 ;; (setq ns-use-proxy-icon nil)
 
 ;; disable native-comp warnings

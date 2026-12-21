@@ -208,7 +208,6 @@ _<_ size _>_       _c_ontent    proc_E_ss  │ _↑_ _p_op      │ _x_:del �
   (add-to-list 'clean-buffer-list-kill-regexps "\\*[Pg]4[- ]"))
 
 ;; always need a scratch buffer.
-(defun z-idle-timer () (get-buffer-create "*scratch*"))
-(run-with-idle-timer 1 t 'z-idle-timer)
+(run-with-idle-timer 3 t 'get-scratch-buffer-create)
 
 (provide 'init-buffer)

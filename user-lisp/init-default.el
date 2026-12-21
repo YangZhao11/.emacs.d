@@ -117,9 +117,13 @@ PROP set to true to add properties for mode line."
 ;; --------------------------------------------------
 (use-package doom-themes :ensure t :defer t
   :config
-  ;; temp fix for cycle inheritance in 31.
+  ;; Temp fix for cycle inheritance in 31. In emacs 31,
+  ;; gnus-group-news-low inherits gnus-group-news-low-empty. Doom want
+  ;; to set gnus-group-news-low-empty to inherit from
+  ;; gnus-group-news-low, resulting in error.
   (setcdr (assoc 'gnus-group-news-low-empty doom-themes-base-faces)
-          '(:inherit 'gnus-group-mail-1-empty :weight 'normal)))
+          '(:inherit 'gnus-group-mail-1-empty
+                     :foreground base5 :weight 'normal)))
 (load-theme 'doom-zenburn 't)
 
 ;; autoload not working yet, load the whole thing
