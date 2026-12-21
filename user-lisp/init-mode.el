@@ -433,11 +433,13 @@ _q_uit │         _s_wap │          │ _r_esolve/_A_ll     _>_: base-low
     (setq-local completion-at-point-functions
                 (cons (cape-capf-trigger #'tempel-complete ?@)
                       completion-at-point-functions)))
+  (setq tempel-path (expand-file-name "templates.eld" user-emacs-directory))
 
   ;; TODO: move these to individual modes
   :hook ((text-mode . z-tempel-setup-at)
          (prog-mode . z-tempel-setup-at)
          (conf-mode . z-tempel-setup-at))
+
 )
 
 
