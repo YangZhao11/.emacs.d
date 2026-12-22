@@ -809,7 +809,21 @@ in `ctl-j-map' first."
   (corfu-cycle t)
   (corfu-quit-no-match t)
   :init
-  (global-corfu-mode))
+  (global-corfu-mode)
+  :config
+  (defvar-local z-corfu-auto-capf-list nil
+    "Buffer-local list of Capf functions allowed to run during auto-completion.")
+
+  ;; Restrict background auto-completion to only use our background hook list
+  (defun z-corfu-auto-restrict-capf (orig-fun &rest args)
+    "Run `corfu-auto' restricting backends to `z-corfu-auto-capf-list'."
+    (let ((completion-at-point-functions z-corfu-auto-capf-list))
+      (apply orig-fun args)))
+
+  (advice-add #'corfu-auto--complete-deferred
+              :around #'z-corfu-auto-restrict-capf))
+
+
 
 (use-package marginalia :ensure
   :after vertico

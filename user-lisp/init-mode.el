@@ -1,4 +1,5 @@
-; -*- coding: utf-8; lexical-binding: t -*-
+
+                                        ; -*- coding: utf-8; lexical-binding: t -*-
 
 (eval-when-compile
   (require 'use-package)
@@ -424,15 +425,22 @@ _q_uit │         _s_wap │          │ _r_esolve/_A_ll     _>_: base-low
 
 (use-package tempel
   :ensure t
-  :init
-  (defun z-tempel-setup-at ()
-    "Add Tempel completion triggered strictly by the '@' character."
+  :config
+
     ;; `cape-capf-trigger' ensures tempel-complete is ONLY called when
     ;; preceded by '@'. It also cleanly eats/replaces the '@' symbol
     ;; when expanding.
-    (setq-local completion-at-point-functions
-                (cons (cape-capf-trigger #'tempel-complete ?@)
-                      completion-at-point-functions)))
+  (defalias 'z-tempel-at-capf
+    (cape-capf-trigger #'tempel-complete ?@)
+    "Trigger Tempel templates strictly after typing the '@' character.")
+
+  (defun z-tempel-setup-at ()
+    "Add Tempel completion triggered strictly by the '@' character."
+    (add-hook 'z-corfu-auto-capf-list #'z-tempel-at-capf nil t)
+    ;; Add our trigger to the standard completion list so manual C-M-i
+    ;; also works
+    (add-hook 'completion-at-point-functions #'z-tempel-at-capf nil t))
+
   (setq tempel-path (expand-file-name "templates.eld" user-emacs-directory))
 
   ;; TODO: move these to individual modes
