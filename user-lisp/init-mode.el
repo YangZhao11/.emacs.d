@@ -1,5 +1,4 @@
-
-                                        ; -*- coding: utf-8; lexical-binding: t -*-
+; -*- coding: utf-8; lexical-binding: t -*-
 
 (eval-when-compile
   (require 'use-package)
